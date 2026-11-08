@@ -1,0 +1,1 @@
+This repository contains all the codes of CSE706 (Parallel Algorithms) Course

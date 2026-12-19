@@ -1,0 +1,46 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                             aten::convolution_backward         0.81%     674.196us         1.41%       1.172ms      48.852us      39.612ms        64.06%      39.612ms       1.651ms            24  
+void wgrad_alg0_engine<float, 128, 6, 8, 3, 3, 5, fa...         0.00%       0.000us         0.00%       0.000us       0.000us      14.667ms        23.72%      14.667ms       2.445ms             6  
+                                       pipeline/forward         0.00%       0.000us         0.00%       0.000us       0.000us      13.439ms        21.74%      13.439ms       4.480ms             3  
+                                aten::cudnn_convolution         0.39%     324.596us         0.59%     488.974us      20.374us      10.794ms        17.46%      10.794ms     449.755us            24  
+void cudnn::detail::dgrad_engine<float, 512, 6, 5, 3...         0.00%       0.000us         0.00%       0.000us       0.000us       9.561ms        15.46%       9.561ms       1.062ms             9  
+                                      pipeline/transfer         0.00%       0.000us         0.00%       0.000us       0.000us       5.700ms         9.22%       5.700ms       1.900ms             3  
+                        aten::cudnn_batch_norm_backward         0.34%     283.733us         0.73%     605.892us      25.245us       5.134ms         8.30%       5.134ms     213.903us            24  
+                                ampere_sgemm_128x128_nt         0.00%       0.000us         0.00%       0.000us       0.000us       4.889ms         7.91%       4.889ms     271.584us            18  
+      _5x_cudnn_ampere_scudnn_128x128_relu_medium_nn_v1         0.00%       0.000us         0.00%       0.000us       0.000us       4.779ms         7.73%       4.779ms     796.512us             6  
+void cudnn::bn_bw_1C11_kernel_new<float, float, floa...         0.00%       0.000us         0.00%       0.000us       0.000us       3.779ms         6.11%       3.779ms     629.770us             6  
+_5x_cudnn_ampere_scudnn_winograd_128x128_ldg1_ldg4_r...         0.00%       0.000us         0.00%       0.000us       0.000us       2.196ms         3.55%       2.196ms     244.005us             9  
+void wgrad_alg0_engine<float, 128, 6, 7, 3, 3, 5, fa...         0.00%       0.000us         0.00%       0.000us       0.000us       2.177ms         3.52%       2.177ms     725.541us             3  
+        _5x_cudnn_ampere_scudnn_128x64_relu_small_nn_v1         0.00%       0.000us         0.00%       0.000us       0.000us       2.144ms         3.47%       2.144ms     714.810us             3  
+_5x_cudnn_ampere_scudnn_128x64_relu_xregs_large_nn_v...         0.00%       0.000us         0.00%       0.000us       0.000us       2.066ms         3.34%       2.066ms     344.275us             6  
+void cudnn::winograd_nonfused::winogradForwardData4x...         0.00%       0.000us         0.00%       0.000us       0.000us       2.027ms         3.28%       2.027ms     225.203us             9  
+                              Optimizer.step#AdamW.step         0.00%       0.000us         0.00%       0.000us       0.000us       2.000ms         3.23%       2.000ms     666.554us             3  
+void wgrad_alg0_engine<float, 512, 6, 5, 3, 3, 3, fa...         0.00%       0.000us         0.00%       0.000us       0.000us       1.996ms         3.23%       1.996ms     665.338us             3  
+                                 aten::cudnn_batch_norm         0.33%     272.852us         0.66%     546.008us      22.750us       1.445ms         2.34%       1.445ms      60.199us            24  
+                               aten::threshold_backward         0.18%     148.874us         0.29%     244.222us      10.176us       1.411ms         2.28%       1.411ms      58.801us            24  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.379ms         2.23%       1.379ms      65.660us            21  
+void cudnn::engines_precompiled::scalePackedTensor_k...         0.00%       0.000us         0.00%       0.000us       0.000us       1.212ms         1.96%       1.212ms     134.650us             9  
+void cudnn::bn_bw_1C11_kernel_new<float, float, floa...         0.00%       0.000us         0.00%       0.000us       0.000us       1.204ms         1.95%       1.204ms     100.323us            12  
+                                        aten::clamp_min         0.10%      82.819us         0.16%     136.385us       5.683us     945.956us         1.53%     945.956us      39.415us            24  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     945.956us         1.53%     945.956us      39.415us            24  
+void cudnn::bn_fw_tr_1C11_kernel_NCHW<float, float, ...         0.00%       0.000us         0.00%       0.000us       0.000us     727.654us         1.18%     727.654us     121.276us             6  
+void cudnn::winograd_nonfused::winogradWgradOutput4x...         0.00%       0.000us         0.00%       0.000us       0.000us     521.731us         0.84%     521.731us      57.970us             9  
+void cudnn::winograd_nonfused::winogradForwardOutput...         0.00%       0.000us         0.00%       0.000us       0.000us     479.362us         0.78%     479.362us      53.262us             9  
+void cudnn::winograd_nonfused::winogradWgradData4x4<...         0.00%       0.000us         0.00%       0.000us       0.000us     469.541us         0.76%     469.541us      52.171us             9  
+void cudnn::bn_fw_tr_1C11_kernel_NCHW<float, float, ...         0.00%       0.000us         0.00%       0.000us       0.000us     460.227us         0.74%     460.227us      76.704us             6  
+void cudnn::winograd_nonfused::winogradWgradDelta4x4...         0.00%       0.000us         0.00%       0.000us       0.000us     449.217us         0.73%     449.217us      49.913us             9  
+                                    aten::_foreach_div_         0.02%      19.219us         0.04%      32.883us      10.961us     421.059us         0.68%     421.059us     140.353us             3  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us     421.059us         0.68%     421.059us     140.353us             3  
+                                    aten::_foreach_mul_         0.05%      40.621us         0.10%      86.926us      14.488us     340.418us         0.55%     340.418us      56.736us             6  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us     340.418us         0.55%     340.418us      56.736us             6  
+                                aten::_foreach_addcdiv_         0.03%      21.739us         0.04%      34.472us      11.491us     338.531us         0.55%     338.531us     112.844us             3  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us     338.531us         0.55%     338.531us     112.844us             3  
+void cudnn::winograd_nonfused::winogradForwardFilter...         0.00%       0.000us         0.00%       0.000us       0.000us     284.802us         0.46%     284.802us      31.645us             9  
+                                   aten::_foreach_lerp_         0.02%      20.446us         0.04%      36.179us      12.060us     261.635us         0.42%     261.635us      87.212us             3  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us     261.635us         0.42%     261.635us      87.212us             3  
+                                aten::_foreach_addcmul_         0.03%      24.872us         0.05%      38.836us      12.945us     261.603us         0.42%     261.603us      87.201us             3  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 83.246ms
+Self CUDA time total: 61.832ms

@@ -1,0 +1,7 @@
+torch==2.16.0
+torchvision==0.29.2
+numpy==2.5.5
+matplotlib==3.11.2
+psutil==7.2.2
+nvidia-ml-py==13.620.70
+thop==0.1.1.post2209072238

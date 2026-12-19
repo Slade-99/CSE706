@@ -75,6 +75,7 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+data/
 .pytest_cache/
 .mypy_cache/
 
@@ -85,3 +86,41 @@ venv/
 *.jar
 *.war
 *.pid
+
+# Python tooling and local environments
+.ruff_cache/
+.conda/
+.ipynb_checkpoints/
+*.egg-info/
+.coverage
+
+# Local model weights, dataset archives and profiler traces
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tar.gz
+*.json.gz
+*.trace.json
+
+# Publish only the completed audit and its supporting files
+/results/*
+!/results/AUDIT.md
+!/results/cpu.csv
+!/results/cpu_recheck.csv
+!/results/gpu.csv
+!/results/epochs.csv
+!/results/models.csv
+!/results/pipeline.csv
+!/results/cpu.png
+!/results/gpu.png
+!/results/roofline.png
+!/results/models.png
+!/results/training.png
+!/results/pipeline.png
+!/results/hardware.txt
+!/results/layers_hardware.txt
+!/results/verification.txt
+!/results/regular.txt
+!/results/dws.txt

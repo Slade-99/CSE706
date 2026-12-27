@@ -19,7 +19,7 @@ Both models trained for 10 epochs on 50,000 images. Reloading the saved checkpoi
 | Median inference latency, batch 1 | 0.473 ms | 0.279 ms |
 | GPU inference throughput, batch 128 | 63,773 images/s | 158,680 images/s |
 
-> **Measurement context** — The RTX 5080 started at 0% utilization. Roughly one-second samples showed no concurrent compute workload. Desktop graphics remained active. Both hardware and load changed since the A6000 run, so the two runs cannot isolate the effect of GPU contention. The regular model led by 0.33 percentage points on one seed. More seeds are needed to establish an accuracy advantage.
+
 
 ![Test accuracy, loss, training throughput and device utilization over ten epochs](results/training.png)
 
@@ -39,7 +39,6 @@ The first candidate for parallelization is the **per-image crop and flip loop** 
 
 ![Time spent in each stage of a synchronized training step](results/pipeline.png)
 
-Augmentation took 30.11% of the synchronized DWS step and 21.12% of the regular step. Start with DWS and compare serial augmentation with persistent CPU workers while preserving image order, labels and random crop and flip choices. Include worker overhead and measure ordinary training throughput because synchronizing every stage changes how much work can overlap.
 
 ## Reproduce the experiments
 

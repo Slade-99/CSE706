@@ -63,9 +63,9 @@ def synthetic():
     x = np.geomspace(2, 1500)
     ax.loglog(
         x,
-        np.minimum(768 * x, 38700),
+        np.minimum(960 * x, 56300),
         color="#424957",
-        label="RTX A6000 nominal FP32 roof",
+        label="RTX 5080 nominal FP32 roof",
     )
     for rows, name, color in zip([reg, dws], KINDS, COLORS):
         ax.scatter(
@@ -74,7 +74,7 @@ def synthetic():
     ax.set(
         xlabel="Estimated arithmetic intensity (FLOP/byte)",
         ylabel="Achieved GFLOP/s",
-        title="FP32 convolution on a shared GPU",
+        title="FP32 convolution on the RTX 5080",
     )
     ax.legend()
     save(fig, "roofline")

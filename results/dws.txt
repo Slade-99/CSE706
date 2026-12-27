@@ -1,46 +1,46 @@
 -------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
                                                    Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
 -------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
-                             aten::convolution_backward         1.21%     488.888us         2.42%     982.696us      21.838us      18.803ms        64.09%      18.803ms     417.855us            45  
-                                       pipeline/forward         0.00%       0.000us         0.00%       0.000us       0.000us       5.742ms        19.57%       5.742ms       1.914ms             3  
-    _5x_cudnn_ampere_scudnn_128x64_stridedB_small_nn_v1         0.00%       0.000us         0.00%       0.000us       0.000us       4.242ms        14.46%       4.242ms     201.999us            21  
-void cudnn::cnn::wgrad_alg1_engine<float, float, 512...         0.00%       0.000us         0.00%       0.000us       0.000us       4.004ms        13.65%       4.004ms       1.335ms             3  
-void at::native::(anonymous namespace)::conv_depthwi...         0.00%       0.000us         0.00%       0.000us       0.000us       3.512ms        11.97%       3.512ms     167.231us            21  
-                        aten::cudnn_batch_norm_backward         0.43%     174.254us         0.92%     374.016us      15.584us       2.700ms         9.20%       2.700ms     112.505us            24  
-void at::native::(anonymous namespace)::conv_depthwi...         0.00%       0.000us         0.00%       0.000us       0.000us       2.487ms         8.48%       2.487ms     207.284us            12  
-                                      pipeline/transfer         0.00%       0.000us         0.00%       0.000us       0.000us       1.859ms         6.34%       1.859ms     619.641us             3  
-                                aten::cudnn_convolution         0.63%     253.586us         0.98%     395.505us      16.479us       1.813ms         6.18%       1.813ms      75.532us            24  
-                               aten::threshold_backward         0.20%      82.269us         0.33%     135.454us       5.644us       1.465ms         4.99%       1.465ms      61.046us            24  
-                                 aten::cudnn_batch_norm         0.58%     234.628us         1.24%     504.050us      21.002us       1.456ms         4.96%       1.456ms      60.655us            24  
-void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.433ms         4.88%       1.433ms      68.223us            21  
-void at::native::(anonymous namespace)::conv_depthwi...         0.00%       0.000us         0.00%       0.000us       0.000us       1.397ms         4.76%       1.397ms     155.247us             9  
-void cudnn::bn_bw_1C11_kernel_new<float, float, floa...         0.00%       0.000us         0.00%       0.000us       0.000us       1.354ms         4.62%       1.354ms     225.729us             6  
-void wgrad_alg0_engine<float, 128, 6, 7, 3, 3, 5, fa...         0.00%       0.000us         0.00%       0.000us       0.000us       1.350ms         4.60%       1.350ms     149.950us             9  
-                                aten::_conv_depthwise2d         0.13%      54.157us         0.38%     153.556us       7.312us       1.270ms         4.33%       1.270ms      60.471us            21  
-void at::native::(anonymous namespace)::conv_depthwi...         0.00%       0.000us         0.00%       0.000us       0.000us       1.270ms         4.33%       1.270ms      60.471us            21  
-void cudnn::bn_bw_1C11_kernel_new<float, float, floa...         0.00%       0.000us         0.00%       0.000us       0.000us       1.197ms         4.08%       1.197ms      99.737us            12  
-                                        aten::clamp_min         0.19%      76.079us         0.32%     128.929us       5.372us     942.376us         3.21%     942.376us      39.266us            24  
-void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     942.376us         3.21%     942.376us      39.266us            24  
-void wgrad_alg0_engine<float, 128, 5, 5, 3, 3, 3, fa...         0.00%       0.000us         0.00%       0.000us       0.000us     940.133us         3.20%     940.133us     156.689us             6  
-      _5x_cudnn_ampere_scudnn_128x128_relu_medium_nn_v1         0.00%       0.000us         0.00%       0.000us       0.000us     807.428us         2.75%     807.428us      67.286us            12  
-void wgrad_alg0_engine<float, 128, 6, 8, 3, 3, 5, fa...         0.00%       0.000us         0.00%       0.000us       0.000us     740.355us         2.52%     740.355us     123.392us             6  
-void cudnn::bn_fw_tr_1C11_kernel_NCHW<float, float, ...         0.00%       0.000us         0.00%       0.000us       0.000us     729.797us         2.49%     729.797us     121.633us             6  
-void precomputed_convolve_sgemm<float, int, 1024, 5,...         0.00%       0.000us         0.00%       0.000us       0.000us     516.865us         1.76%     516.865us      86.144us             6  
-void cudnn::bn_fw_tr_1C11_kernel_NCHW<float, float, ...         0.00%       0.000us         0.00%       0.000us       0.000us     456.866us         1.56%     456.866us      76.144us             6  
-                              Optimizer.step#AdamW.step         0.00%       0.000us         0.00%       0.000us       0.000us     408.451us         1.39%     408.451us     136.150us             3  
-void implicit_convolve_sgemm<float, float, int, 128,...         0.00%       0.000us         0.00%       0.000us       0.000us     320.322us         1.09%     320.322us     106.774us             3  
-void cudnn::bn_fw_tr_1C11_singleread<float, 512, tru...         0.00%       0.000us         0.00%       0.000us       0.000us     269.057us         0.92%     269.057us      22.421us            12  
-                                            aten::copy_         2.71%       1.099ms        13.37%       5.424ms       6.874us     206.785us         0.70%     206.785us       0.262us           789  
-                       Memcpy HtoD (Pageable -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us     202.081us         0.69%     202.081us      33.680us             6  
-void cudnn::bn_bw_1C11_singleread<float, 512, true, ...         0.00%       0.000us         0.00%       0.000us       0.000us     148.896us         0.51%     148.896us      24.816us             6  
-        _5x_cudnn_ampere_scudnn_128x32_relu_small_nn_v1         0.00%       0.000us         0.00%       0.000us       0.000us     123.137us         0.42%     123.137us      41.046us             3  
-                                    aten::_foreach_mul_         0.09%      36.086us         0.20%      79.132us      13.189us      98.210us         0.33%      98.210us      16.368us             6  
-void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us      98.210us         0.33%      98.210us      16.368us             6  
-                                aten::_foreach_addcdiv_         0.05%      21.416us         0.08%      30.448us      10.149us      72.192us         0.25%      72.192us      24.064us             3  
-void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us      72.192us         0.25%      72.192us      24.064us             3  
-                                   aten::_foreach_lerp_         0.05%      18.287us         0.07%      30.202us      10.067us      57.569us         0.20%      57.569us      19.190us             3  
-void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us      57.569us         0.20%      57.569us      19.190us             3  
-                                             aten::mean         0.06%      24.929us         0.08%      33.683us      11.228us      51.361us         0.18%      51.361us      17.120us             3  
+                             aten::convolution_backward         1.48%     445.652us         2.97%     894.963us      19.888us       6.074ms        55.49%       6.074ms     134.988us            45  
+                                       pipeline/forward         0.00%       0.000us         0.00%       0.000us       0.000us       2.858ms        26.11%       2.858ms     952.553us             3  
+void wgrad_alg0_engine<float, 128, 6, 7, 3, 3, 5, fa...         0.00%       0.000us         0.00%       0.000us       0.000us       2.246ms        20.51%       2.246ms     106.930us            21  
+                        aten::cudnn_batch_norm_backward         0.63%     190.044us         1.31%     395.383us      16.474us       1.285ms        11.74%       1.285ms      53.536us            24  
+                                aten::cudnn_convolution         0.73%     219.035us         1.03%     309.652us      12.902us       1.211ms        11.07%       1.211ms      50.473us            24  
+void at::native::(anonymous namespace)::conv_depthwi...         0.00%       0.000us         0.00%       0.000us       0.000us       1.178ms        10.76%       1.178ms      56.093us            21  
+void cudnn::detail::dgrad_engine<float, 512, 6, 5, 3...         0.00%       0.000us         0.00%       0.000us       0.000us       1.105ms        10.09%       1.105ms      52.600us            21  
+void implicit_convolve_sgemm<float, float, int, 1024...         0.00%       0.000us         0.00%       0.000us       0.000us     945.780us         8.64%     945.780us      52.543us            18  
+void cudnn::bn_bw_1C11_kernel_new<float, float, floa...         0.00%       0.000us         0.00%       0.000us       0.000us     914.961us         8.36%     914.961us     152.493us             6  
+void at::native::(anonymous namespace)::conv_depthwi...         0.00%       0.000us         0.00%       0.000us       0.000us     710.983us         6.50%     710.983us      78.998us             9  
+                                aten::_conv_depthwise2d         0.19%      57.815us         0.56%     167.207us       7.962us     680.679us         6.22%     680.679us      32.413us            21  
+void at::native::(anonymous namespace)::conv_depthwi...         0.00%       0.000us         0.00%       0.000us       0.000us     680.679us         6.22%     680.679us      32.413us            21  
+                                 aten::cudnn_batch_norm         0.84%     251.979us         1.76%     528.810us      22.034us     548.894us         5.01%     548.894us      22.871us            24  
+void at::native::(anonymous namespace)::conv_depthwi...         0.00%       0.000us         0.00%       0.000us       0.000us     541.501us         4.95%     541.501us      45.125us            12  
+                               aten::threshold_backward         0.28%      85.703us         0.46%     137.517us       5.730us     353.046us         3.23%     353.046us      14.710us            24  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     340.982us         3.11%     340.982us      16.237us            21  
+void cudnn::bn_bw_1C11_kernel_new<float, float, floa...         0.00%       0.000us         0.00%       0.000us       0.000us     322.578us         2.95%     322.578us      26.882us            12  
+void cudnn::bn_fw_tr_1C11_kernel_NCHW<float, float, ...         0.00%       0.000us         0.00%       0.000us       0.000us     294.255us         2.69%     294.255us      49.042us             6  
+                              Optimizer.step#AdamW.step         0.00%       0.000us         0.00%       0.000us       0.000us     273.358us         2.50%     273.358us      91.119us             3  
+void implicit_convolve_sgemm<float, float, int, 512,...         0.00%       0.000us         0.00%       0.000us       0.000us     265.582us         2.43%     265.582us      44.264us             6  
+                                        aten::clamp_min         0.27%      81.461us         0.45%     135.204us       5.634us     225.739us         2.06%     225.739us       9.406us            24  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     225.739us         2.06%     225.739us       9.406us            24  
+                                      pipeline/transfer         0.00%       0.000us         0.00%       0.000us       0.000us     182.922us         1.67%     182.922us      60.974us             3  
+void cudnn::engines_precompiled::scalePackedTensor_k...         0.00%       0.000us         0.00%       0.000us       0.000us     173.160us         1.58%     173.160us       8.246us            21  
+void cudnn::bn_fw_tr_1C11_kernel_NCHW<float, float, ...         0.00%       0.000us         0.00%       0.000us       0.000us     137.416us         1.26%     137.416us      22.903us             6  
+                                            aten::copy_         3.19%     960.088us         4.84%       1.459ms       1.849us     125.445us         1.15%     125.445us       0.159us           789  
+                       Memcpy HtoD (Pageable -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us     122.693us         1.12%     122.693us      20.449us             6  
+void cudnn::bn_fw_tr_1C11_singleread<float, 512, tru...         0.00%       0.000us         0.00%       0.000us       0.000us     117.223us         1.07%     117.223us       9.769us            12  
+void wgrad_alg0_engine<float, 128, 5, 5, 3, 3, 3, fa...         0.00%       0.000us         0.00%       0.000us       0.000us      97.412us         0.89%      97.412us      32.471us             3  
+                                    aten::_foreach_mul_         0.12%      37.148us         0.27%      82.536us      13.756us      81.700us         0.75%      81.700us      13.617us             6  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us      81.700us         0.75%      81.700us      13.617us             6  
+                                   aten::_foreach_lerp_         0.06%      18.088us         0.10%      28.966us       9.655us      50.467us         0.46%      50.467us      16.822us             3  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us      50.467us         0.46%      50.467us      16.822us             3  
+void cudnn::bn_bw_1C11_singleread<float, 512, true, ...         0.00%       0.000us         0.00%       0.000us       0.000us      47.332us         0.43%      47.332us       7.889us             6  
+                                               aten::mm         0.28%      85.011us         0.43%     129.458us      21.576us      33.922us         0.31%      33.922us       5.654us             6  
+                                aten::_foreach_addcdiv_         0.08%      22.862us         0.10%      31.506us      10.502us      33.889us         0.31%      33.889us      11.296us             3  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us      33.889us         0.31%      33.889us      11.296us             3  
+                                             aten::add_         0.35%     106.843us         0.54%     162.055us       1.318us      31.362us         0.29%      31.362us       0.255us           123  
+void at::native::vectorized_elementwise_kernel<2, at...         0.00%       0.000us         0.00%       0.000us       0.000us      31.362us         0.29%      31.362us       1.307us            24  
+                                             aten::mean         0.08%      25.597us         0.11%      34.046us      11.349us      29.346us         0.27%      29.346us       9.782us             3  
 -------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
-Self CPU time total: 40.557ms
-Self CUDA time total: 29.337ms
+Self CPU time total: 30.121ms
+Self CUDA time total: 10.947ms

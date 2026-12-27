@@ -1,2 +1,2 @@
-regular 86.41 test accuracy (%), 351 kernel events, 379267072 FLOPs/image
-dws 86.05 test accuracy (%), 387 kernel events, 45860864 FLOPs/image
+regular 86.71 test accuracy (%), 405 kernel events, 379267072 FLOPs/image
+dws 86.38 test accuracy (%), 354 kernel events, 45860864 FLOPs/image

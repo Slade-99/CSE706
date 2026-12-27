@@ -1,4 +1,4 @@
-Linux-7.0.0-44-generic-x86_64-with-glibc2.39 3.12.16 2.16.0+cu132 0.29.2+cu132 13.2 92801 FP32, TF32 disabled
+Linux-7.0.0-56-generic-x86_64-with-glibc2.39 3.12.16 2.16.0+cu132 0.29.2+cu132 13.2 92801 FP32, TF32 disabled
 Architecture:                            x86_64
 CPU op-mode(s):                          32-bit, 64-bit
 Address sizes:                           46 bits physical, 48 bits virtual
@@ -13,7 +13,7 @@ Thread(s) per core:                      1
 Core(s) per socket:                      24
 Socket(s):                               1
 Stepping:                                2
-CPU(s) scaling MHz:                      44%
+CPU(s) scaling MHz:                      29%
 CPU max MHz:                             6500.0000
 CPU min MHz:                             800.0000
 BogoMIPS:                                7372.80
@@ -44,7 +44,7 @@ Vulnerability Srbds:                     Not affected
 Vulnerability Tsa:                       Not affected
 Vulnerability Tsx async abort:           Not affected
 Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
-Sat Dec 19 20:52:09 2026       
+Sun Dec 27 14:36:45 2026       
 +-----------------------------------------------------------------------------------------+
 | NVIDIA-SMI 620.73.04              KMD Version: 620.73.04     CUDA UMD Version: 13.5     |
 +-----------------------------------------+------------------------+----------------------+
@@ -52,8 +52,8 @@ Sat Dec 19 20:52:09 2026
 | Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
 |                                         |                        |               MIG M. |
 |=========================================+========================+======================|
-|   0  NVIDIA RTX A6000               Off |   00000000:02:00.0  On |                  Off |
-| 49%   75C    P2            200W /  200W |    7674MiB /  49140MiB |     97%      Default |
+|   0  NVIDIA GeForce RTX 5080        Off |   00000000:02:00.0  On |                  N/A |
+|  0%   30C    P8              2W /  360W |     202MiB /  16303MiB |      0%      Default |
 |                                         |                        |                  N/A |
 +-----------------------------------------+------------------------+----------------------+
 
@@ -62,10 +62,6 @@ Sat Dec 19 20:52:09 2026
 |  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
 |        ID   ID                                                               Usage      |
 |=========================================================================================|
-|    0   N/A  N/A            2643      G   /usr/lib/xorg/Xorg                      264MiB |
-|    0   N/A  N/A            2916      G   /usr/bin/gnome-shell                    195MiB |
-|    0   N/A  N/A            3529      G   ...exec/xdg-desktop-portal-gnome          4MiB |
-|    0   N/A  N/A           22037      G   /usr/bin/nautilus                        22MiB |
-|    0   N/A  N/A           58525      G   ...rack-uuid=3190708988185955192         97MiB |
-|    0   N/A  N/A          291785      C   ...scale_deploy/.venv/bin/python       6992MiB |
+|    0   N/A  N/A            2668      G   /usr/lib/xorg/Xorg                       81MiB |
+|    0   N/A  N/A            2850      G   /usr/bin/gnome-shell                     89MiB |
 +-----------------------------------------------------------------------------------------+

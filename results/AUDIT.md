@@ -1,39 +1,41 @@
 # Stage 1 · Regular and depthwise separable convolution
 
-This run used the Core Ultra 9 285K and RTX A6000 in [the hardware snapshot](layers_hardware.txt). Another GPU workload was active at the start, with device utilization already at 97%. These results describe a shared machine. Repeat on an idle GPU before using small latency differences for deployment decisions.
+The December 27, 2026 run used a Core Ultra 9 285K and GeForce RTX 5080. The [startup snapshot](hardware.txt) shows 0% GPU utilization and only desktop graphics processes. We sampled compute processes about once per second during the run. No sample showed concurrent compute processes. Short bursts between samples could go undetected. The earlier A6000 run had a competing workload, so differences between runs cannot isolate the effect of changing GPUs.
 
 ## Layer performance
 
-At batch 16, 64 channels and 56 × 56 spatial resolution, a 3 × 3 regular convolution took **0.158 ms** versus **0.140 ms** for depthwise plus pointwise. The arithmetic reduction was **7.89×** and the measured speedup **1.12×**. Across the 16 controlled configurations the median speedup was **1.66×**, ranging from 1.12× to 4.90×. The largest gain occurred at 256 channels. Increasing width to 512 reduced the gain to 2.88×. The FLOP ratio alone is a poor latency predictor.
+At batch 16, 64 channels, 56 × 56 pixels and a 3 × 3 kernel, DWS reduced the operation count by a factor of 7.89. Median latency fell from **0.1222 ms to 0.0828 ms**, a **1.47× speedup**. Across [16 configurations](gpu.csv), the median speedup was 1.96×. The smallest gain was 1.15× at 14 × 14 pixels and the largest was 5.48× with a 7 × 7 kernel. Changing only batch size from 16 to 1 raised speedup to 5.04× despite an unchanged FLOP ratio.
 
 ![Layer timings and arithmetic reduction](gpu.png)
 
-The estimated ridge point is 50.4 FLOP/byte using the [nominal RTX A6000 specifications](https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/v2/NVIDIA%20Professional%20Graphics%20Line%20Card.pdf). At the baseline, regular convolution achieved 23.46 TFLOP/s at 143.2 FLOP/byte. DWS achieved 3.34 TFLOP/s at 9.12 FLOP/byte. The extra intermediate activation and lower arithmetic work put DWS on the bandwidth side of the nominal roof. This is consistent with memory sensitivity. Estimated bytes cannot distinguish DRAM saturation from cache effects, kernel overhead or GPU contention.
+The [RTX 5080 nominal peaks](https://www.tomshardware.com/pc-components/gpus/nvidia-geforce-rtx-5080-review) of 56.3 TFLOP/s FP32 and 960 GB/s imply a ridge point of 58.6 FLOP/byte. The baseline regular layer achieved 30.28 TFLOP/s at an estimated 143.2 FLOP/byte. DWS achieved 5.66 TFLOP/s at 9.12 FLOP/byte. Writing and reading the intermediate activation nearly doubles estimated traffic while arithmetic falls. That puts DWS on the bandwidth side of the model. Actual DRAM traffic, cache effects and kernel launch costs were not measured separately.
 
 ![Estimated roofline](roofline.png)
 
 ## CPU scaling
 
-At batch 8, the ascending sweep peaked at 23 threads for both convolutions. Regular achieved 13.01× speedup (56.6% efficiency) and DWS 5.90× (25.6%). Both regressed below single-thread performance at 24 threads.
+Both layers peaked at 24 threads in the [batch 8 sweep](cpu.csv). Regular reached 0.852 ms (13.24× speedup, 55.2% efficiency) and DWS reached 0.312 ms (6.25×, 26.0%). DWS remained faster in absolute time despite scaling less efficiently.
 
 ![CPU scaling](cpu.png)
 
-[Four additional trials](cpu_recheck.csv) reproduced approximately 24 ms for regular and 48 ms for DWS at 24 threads. Testing 23 immediately after 24 preserved most of this slowdown. Order dependence makes the initial 23-thread peak unreliable. Scheduling and thread-pool effects warrant investigation. The sweep measures convolution threads, so it cannot select an augmentation worker count.
+[Four alternating-order trials](cpu_recheck.csv) gave 24-thread medians ranging from 0.820 to 0.863 ms for regular and 0.295 to 0.319 ms for DWS. The earlier full-core slowdown did not recur. The DWS range overlaps the 23-thread range of 0.312–0.327 ms. These convolution timings cannot determine the best worker count for image augmentation.
 
 ## CIFAR-10 comparison
 
-Both models completed ten epochs on all 50,000 training images. [Independent verification](verification.txt) reloaded the checkpoints, reproduced both accuracies on 10,000 test images, checked model operation counts and confirmed CUDA events in both traces. The earlier interrupted run is excluded.
+Both models trained for ten epochs on 50,000 images with seed 706. [Verification](verification.txt) reloaded both checkpoints, reproduced the final accuracies on all 10,000 test images, checked parameter and FLOP counts and confirmed stage markers and CUDA kernels in both traces.
 
-| Metric | Regular | DWS |
+| Metric | Regular CNN | DWS CNN |
 |---|---:|---:|
-| Final test accuracy | 86.41% | 86.05% |
+| Test accuracy | 86.71% | 86.38% |
 | Parameters | 4,673,066 | 540,298 |
 | MFLOP per image | 379.27 | 45.86 |
-| Training seconds | 90.33 | 49.50 |
-| Batch 1 latency in ms | 0.572 | 0.177 |
-| Batch 128 images/s | 20,482 | 73,311 |
+| Training time excluding evaluation | 27.16 s | 19.40 s |
+| Median inference latency, batch 1 | 0.473 ms | 0.279 ms |
+| GPU inference throughput, batch 128 | 63,773 images/s | 158,680 images/s |
 
-DWS used 8.27× fewer FLOPs per image, trained 1.82× faster and delivered 3.58× the batch throughput. The 0.36 percentage point accuracy difference comes from one seed. Replicate training before concluding that either model has a consistent accuracy advantage. GPU activity was near 100% for both runs and includes other workloads. Regular batch 128 latency had a wide interquartile range of 4.26–6.30 ms.
+DWS trained **1.40× faster** and delivered **2.49× the batch-128 throughput** with an 8.27× reduction in FLOPs per image. The regular model scored 33 more correct predictions. A single seed cannot establish a consistent accuracy advantage. For throughput-sensitive inference, DWS was the stronger choice in this run.
+
+[Inference timings](models.csv) cover forward passes with inputs already on the GPU. Batch-128 latency had an interquartile range of 2.002–2.013 ms for regular and 0.805–0.808 ms for DWS. Training includes loading, augmentation, transfer and optimization. [Mean device utilization across epochs](epochs.csv) fell from 96.6% for regular to 71.3% for DWS. These samples include desktop activity.
 
 ![Training curves](training.png)
 
@@ -43,8 +45,8 @@ DWS used 8.27× fewer FLOPs per image, trained 1.82× faster and delivered 3.58�
 
 ![Training step breakdown](pipeline.png)
 
-**Test parallel per-image crop and flip on DWS first.** The main Python thread processes 128 independent samples sequentially before stacking. This took 2.21 ms per batch for DWS (10.64%) and 2.20 ms for regular (7.32%). Single-process fetching and collation took another 4.61% and 3.74%, respectively. Backpropagation had the largest share, but its GPU kernels already execute in parallel. Postprocessing uses a batched GPU reduction.
+**Test parallel crop and flip on DWS first.** The serial loop over 128 images took 2.17 ms for each model. Its share of the [synchronized step](pipeline.csv) grew from 21.12% for regular to 30.11% for DWS as GPU work shrank. Backpropagation remained the largest stage at 46.11% and 41.10%, respectively, and already uses parallel GPU kernels.
 
-The synchronized stage totals are about 20.8 ms for DWS and 30.1 ms for regular. Normal training averages about 12.7 and 23.1 ms per step respectively. Synchronizing each stage changes overlap and adds overhead. Under the synchronized measurement alone, eliminating augmentation entirely would cap speedup at roughly 1.12× for DWS and 1.08× for regular. These bounds do not predict the actual unsynchronized gain.
+With synchronization after each stage, a step averaged 10.27 ms for regular and 7.21 ms for DWS. Ordinary training averaged 6.95 and 4.96 ms per step over 3,910 steps each. Eliminating augmentation entirely would yield at most 1.27× and 1.43× speedup under the synchronized measurement. Barriers change overlap, so those bounds cannot predict ordinary training gains.
 
-For Stage 2, compare the serial loop against persistent workers on identical images with identical crop and flip choices. Preserve image order and labels. Include dispatch and gathering costs, verify pixel equality, and repeat the end-to-end comparison without per-stage barriers. An overhead above roughly 2.2 ms per batch could consume all local savings.
+Compare the serial loop with persistent CPU workers using identical crops, flips, labels and image order. Check pixel equality and include dispatch and collection costs. Measure repeated end-to-end training throughput without per-stage barriers to see whether the change pays off.
